@@ -1,0 +1,19 @@
+BACKEND INSTALLATION
+
+1. Create Laravel 13 project:
+   composer create-project laravel/laravel:^13.0 C:\lensaku-rental-backend
+
+2. Copy all files/folders from this backend folder into the new Laravel project.
+   Merge folders; do not delete Laravel's vendor, bootstrap/cache, or other default files.
+
+3. Open bootstrap/app.php and make sure the API route file is registered using:
+   api: __DIR__.'/../routes/api.php',
+
+4. Configure MySQL in .env (create database lensaku_rental first).
+
+5. Run:
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan serve --host=127.0.0.1 --port=8001
+
+6. If the migration timestamps collide with existing tables, ensure these four migrations are not duplicated by earlier custom migrations.

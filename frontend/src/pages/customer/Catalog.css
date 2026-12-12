@@ -1,0 +1,448 @@
+
+/* =========================================
+   LENSAKU RENTAL - CATALOG
+========================================= */
+
+.catalog-page,
+.catalog-page * {
+  box-sizing: border-box;
+}
+
+.catalog-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f7f7;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+
+.catalog-page .catalog-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  border-bottom: 1px solid #e9e9e9;
+}
+
+.catalog-page .catalog-logo {
+  color: #111;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.catalog-page .catalog-logo span {
+  font-weight: 400;
+}
+
+.catalog-page .catalog-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.catalog-page .catalog-nav a {
+  color: #555;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.catalog-page .catalog-nav a:hover,
+.catalog-page .catalog-nav a.active {
+  color: #111;
+  font-weight: 700;
+}
+
+/* HERO */
+
+.catalog-page .catalog-hero {
+  padding: 85px 7%;
+  color: white;
+  background: #171717;
+}
+
+.catalog-page .catalog-eyebrow {
+  color: #999;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.catalog-page .catalog-hero h1 {
+  max-width: 700px;
+  margin: 18px 0;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+}
+
+.catalog-page .catalog-hero > p {
+  max-width: 600px;
+  color: #c5c5c5;
+  line-height: 1.8;
+}
+
+/* CONTENT */
+
+.catalog-page .catalog-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 65px 7%;
+}
+
+.catalog-page .catalog-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.catalog-page .catalog-title-row h2 {
+  margin: 10px 0;
+  font-size: 32px;
+}
+
+.catalog-page .catalog-count {
+  color: #777;
+  font-size: 14px;
+}
+
+.catalog-page .catalog-cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  color: white;
+  background: #171717;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* SEARCH AND SORT */
+
+.catalog-page .catalog-toolbar {
+  display: flex;
+  gap: 14px;
+  margin: 30px 0 20px;
+}
+
+.catalog-page .catalog-toolbar input,
+.catalog-page .catalog-toolbar select {
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  font-size: 14px;
+}
+
+.catalog-page .catalog-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.catalog-page .catalog-toolbar select {
+  min-width: 190px;
+}
+
+/* CATEGORIES */
+
+.catalog-page .catalog-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.catalog-page .catalog-categories button {
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: white;
+  color: #444;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.catalog-page .catalog-categories button.selected,
+.catalog-page .catalog-categories button:hover {
+  color: white;
+  background: #171717;
+  border-color: #171717;
+}
+
+/* PRODUCT GRID */
+
+.catalog-page .catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* PRODUCT CARD */
+
+.catalog-page .product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.catalog-page .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #00000012;
+}
+
+/* PRODUCT IMAGE */
+
+.catalog-page .product-image {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.catalog-page .product-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.catalog-page .product-stock {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.catalog-page .product-stock.available {
+  color: #175b35;
+  background: #dff5e7;
+}
+
+.catalog-page .product-stock.unavailable {
+  color: #8a3333;
+  background: #f9e2e2;
+}
+
+/* PRODUCT INFORMATION */
+
+.catalog-page .product-info {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 18px;
+}
+
+.catalog-page .product-category {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.catalog-page .product-info h3 {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin: 10px 0;
+  color: #171717;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.catalog-page .product-description {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* PRICE AND BUTTON */
+
+.catalog-page .product-card-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid #eee;
+}
+
+.catalog-page .product-card-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-page .product-card-bottom strong {
+  display: block;
+  color: #171717;
+  font-size: 17px;
+}
+
+.catalog-page .product-card-bottom span {
+  color: #888;
+  font-size: 11px;
+}
+
+/* RENT BUTTON */
+
+.catalog-page .product-detail-button {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  background: #171717;
+  text-decoration: none;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.catalog-page .product-detail-button:hover:not(:disabled) {
+  color: white;
+  background: #444;
+}
+
+.catalog-page .product-detail-button:disabled {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* MESSAGE */
+
+.catalog-page .catalog-message,
+.catalog-page .catalog-error {
+  margin: 30px 0;
+  padding: 25px;
+  text-align: center;
+  background: white;
+  border-radius: 5px;
+  color: #555;
+}
+
+.catalog-page .catalog-error {
+  color: #a52a2a;
+}
+
+/* FOOTER */
+
+.catalog-page .catalog-footer {
+  padding: 28px;
+  color: #aaa;
+  background: #171717;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .catalog-page .catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .catalog-page .catalog-header {
+    padding: 20px 5%;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-page .catalog-nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .catalog-page .catalog-hero,
+  .catalog-page .catalog-content {
+    padding: 45px 5%;
+  }
+
+  .catalog-page .catalog-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-page .catalog-toolbar {
+    flex-direction: column;
+  }
+
+  .catalog-page .catalog-toolbar select {
+    min-height: 45px;
+  }
+
+  .catalog-page .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .catalog-page .product-image {
+    height: 160px;
+  }
+
+  .catalog-page .product-info {
+    padding: 12px;
+  }
+
+  .catalog-page .product-info h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .catalog-page .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-page .product-image {
+    height: 220px;
+  }
+}

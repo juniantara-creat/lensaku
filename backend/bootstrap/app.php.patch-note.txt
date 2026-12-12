@@ -1,0 +1,10 @@
+API routes should be registered in Laravel 13 bootstrap/app.php. Ensure withRouting includes:
+api: __DIR__.'/../routes/api.php',
+If your generated Laravel 13 skeleton already has api routing configured, do not add it twice.
+Example:
+->withRouting(
+    web: __DIR__.'/../routes/web.php',
+    api: __DIR__.'/../routes/api.php',
+    commands: __DIR__.'/../routes/console.php',
+    health: '/up',
+)
