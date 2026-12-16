@@ -26,3 +26,7 @@ Thumbs.db
 # Database lokal dan file upload pelanggan
 /backend/database/*.sqlite
 /backend/storage/app/public/
+
+# Repository Git yang tidak sengaja dibuat di dalam proyek
+/lensaku/
+/lensaku-rental/
